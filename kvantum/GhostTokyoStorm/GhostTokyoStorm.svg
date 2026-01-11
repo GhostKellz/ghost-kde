@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700">
+  <defs>
+    <linearGradient id="button-normal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#292e42"/>
+      <stop offset="100%" style="stop-color:#24283b"/>
+    </linearGradient>
+    <linearGradient id="button-focus" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3d4560"/>
+      <stop offset="100%" style="stop-color:#292e42"/>
+    </linearGradient>
+    <linearGradient id="progress-pattern" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7aa2f7"/>
+      <stop offset="100%" style="stop-color:#5d87e0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- button -->
+  <g id="button-normal">
+    <rect x="0" y="0" width="60" height="24" rx="6" fill="url(#button-normal)" stroke="#414868" stroke-width="1"/>
+  </g>
+  <g id="button-focus" transform="translate(70,0)">
+    <rect x="0" y="0" width="60" height="24" rx="6" fill="url(#button-focus)" stroke="#7aa2f7" stroke-width="1"/>
+  </g>
+  <g id="button-pressed" transform="translate(140,0)">
+    <rect x="0" y="0" width="60" height="24" rx="6" fill="#24283b" stroke="#7aa2f7" stroke-width="1"/>
+  </g>
+  <g id="button-toggled" transform="translate(210,0)">
+    <rect x="0" y="0" width="60" height="24" rx="6" fill="#7aa2f7" stroke="#7aa2f7" stroke-width="1"/>
+  </g>
+
+  <!-- lineedit -->
+  <g id="lineedit-normal" transform="translate(0,30)">
+    <rect x="0" y="0" width="100" height="24" rx="4" fill="#1f2335" stroke="#414868" stroke-width="1"/>
+  </g>
+  <g id="lineedit-focus" transform="translate(110,30)">
+    <rect x="0" y="0" width="100" height="24" rx="4" fill="#1f2335" stroke="#7aa2f7" stroke-width="1"/>
+  </g>
+
+  <!-- scrollbarslider -->
+  <g id="scrollbarslider-normal" transform="translate(0,60)">
+    <rect x="0" y="0" width="8" height="40" rx="4" fill="#414868"/>
+  </g>
+  <g id="scrollbarslider-focus" transform="translate(15,60)">
+    <rect x="0" y="0" width="8" height="40" rx="4" fill="#7aa2f7"/>
+  </g>
+
+  <!-- scrollbargroove -->
+  <g id="scrollbargroove" transform="translate(30,60)">
+    <rect x="0" y="0" width="8" height="40" rx="4" fill="#24283b"/>
+  </g>
+
+  <!-- progress -->
+  <g id="progress" transform="translate(0,110)">
+    <rect x="0" y="0" width="200" height="6" rx="3" fill="#24283b" stroke="#292e42" stroke-width="1"/>
+  </g>
+  <g id="progress-pattern" transform="translate(0,120)">
+    <rect x="0" y="0" width="200" height="6" rx="3" fill="url(#progress-pattern)"/>
+  </g>
+
+  <!-- checkbox -->
+  <g id="checkbox-normal" transform="translate(0,140)">
+    <rect x="0" y="0" width="16" height="16" rx="3" fill="#1f2335" stroke="#414868" stroke-width="1"/>
+  </g>
+  <g id="checkbox-checked" transform="translate(20,140)">
+    <rect x="0" y="0" width="16" height="16" rx="3" fill="#7aa2f7" stroke="#7aa2f7" stroke-width="1"/>
+    <path d="M4,8 L7,11 L12,5" stroke="#24283b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- radio -->
+  <g id="radio-normal" transform="translate(0,160)">
+    <circle cx="8" cy="8" r="7" fill="#1f2335" stroke="#414868" stroke-width="1"/>
+  </g>
+  <g id="radio-checked" transform="translate(20,160)">
+    <circle cx="8" cy="8" r="7" fill="#1f2335" stroke="#7aa2f7" stroke-width="1"/>
+    <circle cx="8" cy="8" r="4" fill="#7aa2f7"/>
+  </g>
+
+  <!-- tab -->
+  <g id="tab-normal" transform="translate(0,180)">
+    <rect x="0" y="0" width="80" height="28" rx="4" ry="4" fill="#24283b"/>
+  </g>
+  <g id="tab-focus" transform="translate(90,180)">
+    <rect x="0" y="0" width="80" height="28" rx="4" ry="4" fill="#292e42"/>
+    <rect x="0" y="25" width="80" height="3" fill="#7aa2f7"/>
+  </g>
+
+  <!-- menu -->
+  <g id="menu" transform="translate(0,220)">
+    <rect x="0" y="0" width="150" height="100" rx="8" fill="#24283b" stroke="#292e42" stroke-width="1"/>
+  </g>
+
+  <!-- menuitem -->
+  <g id="menuitem-normal" transform="translate(0,330)">
+    <rect x="0" y="0" width="140" height="28" fill="transparent"/>
+  </g>
+  <g id="menuitem-focus" transform="translate(0,360)">
+    <rect x="0" y="0" width="140" height="28" rx="4" fill="#292e42"/>
+  </g>
+
+  <!-- tooltip -->
+  <g id="tooltip" transform="translate(0,400)">
+    <rect x="0" y="0" width="150" height="40" rx="6" fill="#24283b" stroke="#414868" stroke-width="1"/>
+  </g>
+
+  <!-- slider -->
+  <g id="slider" transform="translate(0,450)">
+    <rect x="0" y="8" width="150" height="4" rx="2" fill="#292e42"/>
+  </g>
+  <g id="slidercursor-normal" transform="translate(160,450)">
+    <circle cx="10" cy="10" r="8" fill="#7aa2f7"/>
+  </g>
+  <g id="slidercursor-focus" transform="translate(185,450)">
+    <circle cx="10" cy="10" r="8" fill="#89b4fa"/>
+  </g>
+
+  <!-- window -->
+  <g id="window" transform="translate(0,480)">
+    <rect x="0" y="0" width="200" height="150" rx="10" fill="#24283b"/>
+  </g>
+
+  <!-- toolbar -->
+  <g id="toolbar" transform="translate(210,480)">
+    <rect x="0" y="0" width="200" height="40" fill="#24283b"/>
+  </g>
+
+  <!-- header -->
+  <g id="header" transform="translate(0,640)">
+    <rect x="0" y="0" width="100" height="28" fill="#1f2335" stroke="#292e42" stroke-width="0 0 1 0"/>
+  </g>
+
+  <!-- group -->
+  <g id="group" transform="translate(110,640)">
+    <rect x="0" y="0" width="150" height="50" rx="6" fill="transparent" stroke="#414868" stroke-width="1"/>
+  </g>
+
+  <!-- arrows -->
+  <g id="arrow-up" transform="translate(420,60)">
+    <path d="M8,12 L4,8 L8,4" stroke="#c0caf5" stroke-width="2" fill="none" transform="rotate(-90,8,8)"/>
+  </g>
+  <g id="arrow-down" transform="translate(440,60)">
+    <path d="M8,12 L4,8 L8,4" stroke="#c0caf5" stroke-width="2" fill="none" transform="rotate(90,8,8)"/>
+  </g>
+  <g id="arrow-left" transform="translate(460,60)">
+    <path d="M8,12 L4,8 L8,4" stroke="#c0caf5" stroke-width="2" fill="none"/>
+  </g>
+  <g id="arrow-right" transform="translate(480,60)">
+    <path d="M8,12 L4,8 L8,4" stroke="#c0caf5" stroke-width="2" fill="none" transform="rotate(180,8,8)"/>
+  </g>
+</svg>

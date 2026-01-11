@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="64" viewBox="0 0 96 64">
+  <defs>
+    <style>
+      .ColorScheme-Text { color: #c0caf5; }
+      .ColorScheme-Highlight { color: #7aa2f7; }
+      .ColorScheme-Background { color: #1a1b26; }
+    </style>
+    <linearGradient id="taskHover" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#414868;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#24283b;stop-opacity:0.8"/>
+    </linearGradient>
+    <linearGradient id="taskActive" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7aa2f7;stop-opacity:0.2"/>
+      <stop offset="100%" style="stop-color:#7aa2f7;stop-opacity:0.1"/>
+    </linearGradient>
+    <linearGradient id="taskFocus" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7aa2f7;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#7aa2f7;stop-opacity:0.15"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Normal task (no state) -->
+  <g id="normal">
+    <rect x="1" y="1" width="30" height="30" fill="none" rx="6" ry="6"/>
+  </g>
+
+  <!-- Hover state -->
+  <g id="hover">
+    <rect x="1" y="1" width="30" height="30" fill="url(#taskHover)" rx="6" ry="6"/>
+  </g>
+
+  <!-- Focus (active window) -->
+  <g id="focus">
+    <rect x="1" y="1" width="30" height="30" fill="url(#taskFocus)" rx="6" ry="6"/>
+    <rect x="1" y="28" width="30" height="3" fill="#7aa2f7" rx="1.5" ry="1.5"/>
+  </g>
+
+  <!-- Attention (needs attention) -->
+  <g id="attention">
+    <rect x="1" y="1" width="30" height="30" fill="url(#taskActive)" rx="6" ry="6"/>
+    <rect x="1" y="28" width="30" height="3" fill="#f7768e" rx="1.5" ry="1.5"/>
+  </g>
+
+  <!-- Minimized -->
+  <g id="minimized">
+    <rect x="1" y="1" width="30" height="30" fill="none" rx="6" ry="6"/>
+    <rect x="8" y="28" width="16" height="2" fill="#565f89" rx="1" ry="1"/>
+  </g>
+
+  <!-- Launcher (pinned but not running) -->
+  <g id="launcher">
+    <rect x="1" y="1" width="30" height="30" fill="none" rx="6" ry="6"/>
+  </g>
+
+  <!-- Active indicator dot for bottom panel -->
+  <g id="task-indicator-focus">
+    <circle cx="16" cy="30" r="3" fill="#7aa2f7"/>
+  </g>
+
+  <g id="task-indicator-attention">
+    <circle cx="16" cy="30" r="3" fill="#f7768e"/>
+  </g>
+
+  <g id="task-indicator-minimized">
+    <circle cx="16" cy="30" r="2" fill="#565f89"/>
+  </g>
+</svg>

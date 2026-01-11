@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <style>
+      .ColorScheme-Text { color: #c0caf5; }
+      .ColorScheme-Highlight { color: #7aa2f7; }
+    </style>
+    <linearGradient id="btnNormal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#24283b;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#1a1b26;stop-opacity:0.9"/>
+    </linearGradient>
+    <linearGradient id="btnHover" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#414868;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#24283b;stop-opacity:0.95"/>
+    </linearGradient>
+    <linearGradient id="btnPressed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7aa2f7;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#7aa2f7;stop-opacity:0.2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Normal state -->
+  <g id="normal">
+    <rect x="4" y="4" width="40" height="40" fill="url(#btnNormal)" rx="8" ry="8"/>
+    <rect x="4" y="4" width="40" height="40" fill="none" stroke="#414868" stroke-width="1" stroke-opacity="0.5" rx="8" ry="8"/>
+  </g>
+
+  <!-- Hover state -->
+  <g id="hover">
+    <rect x="4" y="4" width="40" height="40" fill="url(#btnHover)" rx="8" ry="8"/>
+    <rect x="4" y="4" width="40" height="40" fill="none" stroke="#7aa2f7" stroke-width="1" stroke-opacity="0.5" rx="8" ry="8"/>
+  </g>
+
+  <!-- Pressed state -->
+  <g id="pressed">
+    <rect x="4" y="4" width="40" height="40" fill="url(#btnPressed)" rx="8" ry="8"/>
+    <rect x="4" y="4" width="40" height="40" fill="none" stroke="#7aa2f7" stroke-width="1" stroke-opacity="0.7" rx="8" ry="8"/>
+  </g>
+
+  <!-- Focus state -->
+  <g id="focus">
+    <rect x="4" y="4" width="40" height="40" fill="url(#btnNormal)" rx="8" ry="8"/>
+    <rect x="4" y="4" width="40" height="40" fill="none" stroke="#7aa2f7" stroke-width="2" stroke-opacity="0.8" rx="8" ry="8"/>
+  </g>
+</svg>

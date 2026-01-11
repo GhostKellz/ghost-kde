@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
+  <!-- Normal -->
+  <g id="maximize">
+    <circle cx="9" cy="9" r="8" fill="#c3e88d"/>
+    <rect x="5" y="5" width="8" height="8" rx="1" fill="none" stroke="#222436" stroke-width="1.5"/>
+  </g>
+
+  <!-- Hover -->
+  <g id="maximize-hover" transform="translate(20,0)">
+    <circle cx="9" cy="9" r="8" fill="#d8f5b0"/>
+    <rect x="5" y="5" width="8" height="8" rx="1" fill="none" stroke="#222436" stroke-width="1.5"/>
+  </g>
+
+  <!-- Pressed -->
+  <g id="maximize-pressed" transform="translate(40,0)">
+    <circle cx="9" cy="9" r="8" fill="#a0c870"/>
+    <rect x="5" y="5" width="8" height="8" rx="1" fill="none" stroke="#222436" stroke-width="1.5"/>
+  </g>
+
+  <!-- Inactive -->
+  <g id="maximize-inactive" transform="translate(0,20)">
+    <circle cx="9" cy="9" r="8" fill="#444a73"/>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .ColorScheme-Background { color: #1a1b26; }
+      .ColorScheme-Text { color: #c0caf5; }
+      .ColorScheme-Highlight { color: #7aa2f7; }
+    </style>
+    <linearGradient id="dialogGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1b26;stop-opacity:0.92"/>
+      <stop offset="100%" style="stop-color:#15161e;stop-opacity:0.96"/>
+    </linearGradient>
+    <filter id="dialogShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Main dialog background -->
+  <g id="center" filter="url(#dialogShadow)">
+    <rect x="8" y="8" width="48" height="48" fill="url(#dialogGrad)" rx="16" ry="16"/>
+    <rect x="8" y="8" width="48" height="48" fill="none" stroke="#414868" stroke-width="1" stroke-opacity="0.5" rx="16" ry="16"/>
+  </g>
+
+  <!-- Corner and edge pieces for 9-slice scaling -->
+  <g id="topleft">
+    <rect x="0" y="0" width="16" height="16" fill="url(#dialogGrad)" rx="16" ry="16"/>
+  </g>
+  <g id="top">
+    <rect x="16" y="0" width="32" height="8" fill="url(#dialogGrad)"/>
+  </g>
+  <g id="topright">
+    <rect x="48" y="0" width="16" height="16" fill="url(#dialogGrad)" rx="16" ry="16"/>
+  </g>
+  <g id="left">
+    <rect x="0" y="16" width="8" height="32" fill="url(#dialogGrad)"/>
+  </g>
+  <g id="right">
+    <rect x="56" y="16" width="8" height="32" fill="url(#dialogGrad)"/>
+  </g>
+  <g id="bottomleft">
+    <rect x="0" y="48" width="16" height="16" fill="url(#dialogGrad)" rx="16" ry="16"/>
+  </g>
+  <g id="bottom">
+    <rect x="16" y="56" width="32" height="8" fill="url(#dialogGrad)"/>
+  </g>
+  <g id="bottomright">
+    <rect x="48" y="48" width="16" height="16" fill="url(#dialogGrad)" rx="16" ry="16"/>
+  </g>
+
+  <!-- Blur mask -->
+  <g id="mask-center">
+    <rect x="8" y="8" width="48" height="48" fill="#ffffff" rx="16" ry="16"/>
+  </g>
+
+  <!-- Margin hints -->
+  <g id="hint-top-margin"><rect width="8" height="1" fill="none"/></g>
+  <g id="hint-bottom-margin"><rect width="8" height="1" fill="none"/></g>
+  <g id="hint-left-margin"><rect width="8" height="1" fill="none"/></g>
+  <g id="hint-right-margin"><rect width="8" height="1" fill="none"/></g>
+</svg>

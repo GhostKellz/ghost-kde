@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "ckelley@ghostkellz.sh",
+                "Name": "GhostKellz"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "Description": "Ghost KDE Tokyo Night - A dark, elegant Plasma theme based on Tokyo Night color scheme",
+        "EnabledByDefault": true,
+        "Id": "GhostTokyoNight",
+        "License": "MIT",
+        "Name": "Ghost Tokyo Night",
+        "Version": "1.0",
+        "Website": "https://github.com/ghostkellz/ghost-kde"
+    },
+    "X-Plasma-API": "5.0"
+}

@@ -1,0 +1,99 @@
+# Ghost KDE - Tokyo Night theme for vivid (ls colors)
+# Based on https://github.com/folke/tokyonight.nvim
+
+colors:
+  fg:        "c0caf5"
+  bg:        "1a1b26"
+
+  gray1:     "283457"
+  gray2:     "414868"
+  gray3:     "565f89"
+
+  red1:      "db4b4b"
+  red2:      "f7768e"
+  orange:    "ff9e64"
+  yellow:    "e0af68"
+  green1:    "9ece6a"
+  green2:    "73daca"
+  blue1:     "b4f9f8"
+  blue2:     "2ac3de"
+  blue3:     "7dcfff"
+  blue4:     "7aa2f7"
+  blue5:     "89ddff"
+  magenta:   "bb9af7"
+  pink:      "ff007c"
+
+  bg_red2:   "2d202a"
+  bg_orange: "2b2028"
+  bg_yellow: "2a2528"
+  bg_green2: "1d2a2f"
+  bg_pink:   "26202b"
+
+core:
+  normal_text:
+    foreground: fg
+  regular_file: {}
+
+  directory:
+    foreground: blue4
+    font-style: bold
+
+  executable_file:
+    foreground: green1
+    font-style: bold
+
+  symlink:
+    foreground: blue3
+    font-style: italic
+
+  broken_symlink:
+    foreground: bg
+    background: red1
+
+  socket:
+    foreground: green2
+    background: bg_green2
+    font-style: bold
+
+  fifo:
+    foreground: orange
+    background: bg_orange
+    font-style: bold
+
+  block_device:
+    foreground: red2
+    background: bg_red2
+    font-style: bold
+
+  character_device:
+    foreground: yellow
+    background: bg_yellow
+    font-style: bold
+
+archives:
+  foreground: red2
+  font-style: bold
+
+media:
+  audio:
+    foreground: blue3
+    font-style: bold
+  image:
+    foreground: magenta
+    font-style: bold
+  video:
+    foreground: green2
+    font-style: bold
+
+text:
+  foreground: fg
+  configuration:
+    foreground: blue2
+
+programming:
+  foreground: yellow
+  tooling:
+    foreground: blue2
+
+unimportant:
+  foreground: gray2

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
+  <!-- Normal -->
+  <g id="restore">
+    <circle cx="9" cy="9" r="8" fill="#c3e88d"/>
+    <rect x="6" y="6" width="5" height="5" rx="1" fill="none" stroke="#222436" stroke-width="1.2"/>
+    <rect x="8" y="4" width="5" height="5" rx="1" fill="none" stroke="#222436" stroke-width="1.2"/>
+  </g>
+
+  <!-- Hover -->
+  <g id="restore-hover" transform="translate(20,0)">
+    <circle cx="9" cy="9" r="8" fill="#d8f5b0"/>
+    <rect x="6" y="6" width="5" height="5" rx="1" fill="none" stroke="#222436" stroke-width="1.2"/>
+    <rect x="8" y="4" width="5" height="5" rx="1" fill="none" stroke="#222436" stroke-width="1.2"/>
+  </g>
+
+  <!-- Pressed -->
+  <g id="restore-pressed" transform="translate(40,0)">
+    <circle cx="9" cy="9" r="8" fill="#a0c870"/>
+    <rect x="6" y="6" width="5" height="5" rx="1" fill="none" stroke="#222436" stroke-width="1.2"/>
+    <rect x="8" y="4" width="5" height="5" rx="1" fill="none" stroke="#222436" stroke-width="1.2"/>
+  </g>
+
+  <!-- Inactive -->
+  <g id="restore-inactive" transform="translate(0,20)">
+    <circle cx="9" cy="9" r="8" fill="#444a73"/>
+  </g>
+</svg>

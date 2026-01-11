@@ -1,0 +1,108 @@
+// Ghost KDE Tokyo Night Plymouth Theme
+// Based on Tokyo Night color scheme
+
+// Colors
+bg_color = 0x1a1b26;
+fg_color = 0xc0caf5;
+accent_color = 0x7aa2f7;
+
+// Window dimensions
+Window.SetBackgroundTopColor(0.10, 0.11, 0.15, 1);
+Window.SetBackgroundBottomColor(0.09, 0.09, 0.12, 1);
+
+// Logo
+logo_image = Image("ghost-logo.png");
+logo_sprite = Sprite(logo_image);
+logo_sprite.SetX(Window.GetWidth() / 2 - logo_image.GetWidth() / 2);
+logo_sprite.SetY(Window.GetHeight() / 2 - logo_image.GetHeight() / 2 - 80);
+logo_sprite.SetOpacity(1);
+
+// Progress bar background
+progress_box_image = Image("progress-box.png");
+progress_box_sprite = Sprite(progress_box_image);
+progress_box_sprite.SetX(Window.GetWidth() / 2 - progress_box_image.GetWidth() / 2);
+progress_box_sprite.SetY(Window.GetHeight() / 2 + 60);
+
+// Progress bar fill
+progress_bar_image = Image("progress-bar.png");
+progress_bar_sprite = Sprite(progress_bar_image);
+progress_bar_sprite.SetX(Window.GetWidth() / 2 - progress_box_image.GetWidth() / 2 + 4);
+progress_bar_sprite.SetY(Window.GetHeight() / 2 + 64);
+
+// Text label
+text_sprite = Sprite();
+text_sprite.SetPosition(Window.GetWidth() / 2, Window.GetHeight() / 2 + 120, 1);
+
+fun refresh_callback ()
+{
+    // Animation could go here
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+// Boot progress
+fun boot_progress_callback (time, progress)
+{
+    if (progress_bar_image)
+    {
+        progress_bar_sprite.SetImage(progress_bar_image.Scale(progress * (progress_box_image.GetWidth() - 8), progress_bar_image.GetHeight()));
+    }
+}
+
+Plymouth.SetBootProgressFunction(boot_progress_callback);
+
+// Message display
+fun message_callback (text)
+{
+    text_image = Image.Text(text, 0.75, 0.79, 0.96, 1, "Sans 12");
+    text_sprite.SetImage(text_image);
+    text_sprite.SetX(Window.GetWidth() / 2 - text_image.GetWidth() / 2);
+}
+
+Plymouth.SetMessageFunction(message_callback);
+
+// Update status
+fun update_status_callback (status)
+{
+    // Status updates
+}
+
+Plymouth.SetUpdateStatusFunction(update_status_callback);
+
+// Display normal
+fun display_normal_callback ()
+{
+    // Normal display
+}
+
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+
+// Display password prompt
+fun display_password_callback (prompt, bullets)
+{
+    password_image = Image.Text(prompt, 0.75, 0.79, 0.96, 1, "Sans 12");
+    password_sprite = Sprite(password_image);
+    password_sprite.SetX(Window.GetWidth() / 2 - password_image.GetWidth() / 2);
+    password_sprite.SetY(Window.GetHeight() / 2 + 150);
+
+    bullet_string = "";
+    for (i = 0; i < bullets; i++)
+    {
+        bullet_string += "●";
+    }
+
+    bullet_image = Image.Text(bullet_string, 0.48, 0.64, 0.97, 1, "Sans 14");
+    bullet_sprite = Sprite(bullet_image);
+    bullet_sprite.SetX(Window.GetWidth() / 2 - bullet_image.GetWidth() / 2);
+    bullet_sprite.SetY(Window.GetHeight() / 2 + 180);
+}
+
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+// Quit
+fun quit_callback ()
+{
+    logo_sprite.SetOpacity(0);
+}
+
+Plymouth.SetQuitFunction(quit_callback);

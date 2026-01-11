@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Ghost KDE
+GenericName=Theme Manager
+Comment=Tokyo Night Theme Suite for KDE Plasma 6
+Exec=ghost-kde
+Icon=ghost-kde
+Terminal=true
+Type=Application
+Categories=Settings;DesktopSettings;Qt;KDE;X-KDE-settings-looknfeel;
+Keywords=theme;kde;plasma;tokyo;night;ghost;rice;customization;
+StartupNotify=false

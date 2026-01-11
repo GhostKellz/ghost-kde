@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="32" viewBox="0 0 48 32">
+  <defs>
+    <style>
+      .ColorScheme-Text { color: #c0caf5; }
+      .ColorScheme-Highlight { color: #7aa2f7; }
+    </style>
+    <linearGradient id="editBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#15161e;stop-opacity:0.95"/>
+      <stop offset="100%" style="stop-color:#1a1b26;stop-opacity:0.98"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base/Normal -->
+  <g id="base">
+    <rect x="2" y="2" width="44" height="28" fill="url(#editBg)" rx="6" ry="6"/>
+    <rect x="2" y="2" width="44" height="28" fill="none" stroke="#414868" stroke-width="1" stroke-opacity="0.6" rx="6" ry="6"/>
+  </g>
+
+  <!-- Hover -->
+  <g id="hover">
+    <rect x="2" y="2" width="44" height="28" fill="url(#editBg)" rx="6" ry="6"/>
+    <rect x="2" y="2" width="44" height="28" fill="none" stroke="#565f89" stroke-width="1" rx="6" ry="6"/>
+  </g>
+
+  <!-- Focus -->
+  <g id="focus">
+    <rect x="2" y="2" width="44" height="28" fill="url(#editBg)" rx="6" ry="6"/>
+    <rect x="2" y="2" width="44" height="28" fill="none" stroke="#7aa2f7" stroke-width="2" rx="6" ry="6"/>
+  </g>
+</svg>

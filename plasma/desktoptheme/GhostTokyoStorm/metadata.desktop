@@ -1,0 +1,29 @@
+[Desktop Entry]
+Name=TokyoNight Storm
+Comment=A clean translucent theme with TokyoNight Storm colors
+X-KDE-PluginInfo-Author=TokyoNight KDE
+X-KDE-PluginInfo-Email=
+X-KDE-PluginInfo-Name=TokyoNight-Storm
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-Website=https://github.com/folke/tokyonight.nvim
+X-KDE-PluginInfo-License=MIT
+X-Plasma-API=5.0
+X-KDE-PluginInfo-EnabledByDefault=true
+
+[Wallpaper]
+defaultWallpaperTheme=TokyoNight
+defaultFileSuffix=.png
+defaultWidth=1920
+defaultHeight=1080
+
+[ContrastEffect]
+enabled=true
+contrast=0.2
+intensity=0.4
+saturation=1.7
+
+[AdaptiveTransparency]
+enabled=true
+
+[BlurBehindEffect]
+enabled=true

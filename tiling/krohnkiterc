@@ -1,0 +1,52 @@
+# Krohnkite configuration for Ghost-KDE
+# Tokyo Night optimized settings with gaps
+
+[Script-krohnkite]
+# Layout settings
+layoutBTree=false
+layoutColumns=false
+layoutFloating=false
+layoutMonocle=false
+layoutQuarter=false
+layoutSpiral=false
+layoutSpread=false
+layoutStair=false
+layoutTile=true
+layoutTileSpan=false
+layoutThreeColumnMiddle=false
+
+# Gaps - Tokyo Night aesthetic
+screenGapBottom=8
+screenGapLeft=8
+screenGapRight=8
+screenGapTop=8
+tileLayoutGap=8
+
+# Behavior
+adjustLayout=true
+adjustLayoutLive=true
+keepFloatAbove=true
+noTileBorder=false
+pollMouseXdotool=false
+
+# Monocle settings
+monocleMaximize=true
+monocleMinimizeRest=false
+
+# Float rules for common apps
+floatUtility=true
+floatingClass=
+floatingTitle=
+
+# Ignore rules
+ignoreClass=krunner,yakuake,plasmashell,Plasma,plasma,plasma-desktop,plasmashell,lattedock
+ignoreTitle=
+ignoreRole=
+
+# Limit tile width/height
+limitTileWidth=false
+limitTileWidthRatio=1.6
+
+# Debug
+debug=false
+debugActiveWin=false

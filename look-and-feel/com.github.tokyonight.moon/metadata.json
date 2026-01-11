@@ -1,0 +1,22 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "",
+                "Name": "Ghost KDE"
+            }
+        ],
+        "Description": "TokyoNight Moon - A softer dark theme variant with translucent elements and macOS-style window buttons",
+        "EnabledByDefault": true,
+        "Id": "com.github.tokyonight.moon",
+        "License": "MIT",
+        "Name": "TokyoNight Moon",
+        "ServiceTypes": [
+            "Plasma/LookAndFeel"
+        ],
+        "Version": "1.0",
+        "Website": "https://github.com/folke/tokyonight.nvim"
+    },
+    "X-Plasma-MainScript": "defaults",
+    "KPackageStructure": "Plasma/LookAndFeel"
+}

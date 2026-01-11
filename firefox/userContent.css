@@ -1,0 +1,90 @@
+/*
+ * Ghost KDE - Tokyo Night Firefox Theme
+ * userContent.css - Web content styling
+ *
+ * Installation: Same as userChrome.css
+ * Copy this file to your Firefox profile's chrome folder
+ */
+
+:root {
+    /* Tokyo Night Colors */
+    --tn-bg: #1a1b26;
+    --tn-bg-dark: #16161e;
+    --tn-bg-highlight: #292e42;
+    --tn-fg: #c0caf5;
+    --tn-blue: #7aa2f7;
+    --tn-border: #414868;
+}
+
+/* Style Firefox internal pages */
+@-moz-document url-prefix("about:") {
+    :root {
+        --in-content-page-background: var(--tn-bg) !important;
+        --in-content-page-color: var(--tn-fg) !important;
+        --in-content-box-background: var(--tn-bg-dark) !important;
+        --in-content-box-border-color: var(--tn-border) !important;
+        --in-content-primary-button-background: var(--tn-blue) !important;
+        --in-content-primary-button-text-color: var(--tn-bg) !important;
+    }
+
+    body {
+        background: var(--tn-bg) !important;
+        color: var(--tn-fg) !important;
+    }
+}
+
+/* New tab page */
+@-moz-document url("about:newtab"), url("about:home") {
+    body {
+        background: var(--tn-bg) !important;
+    }
+
+    .search-wrapper input {
+        background: var(--tn-bg-dark) !important;
+        color: var(--tn-fg) !important;
+        border: 1px solid var(--tn-border) !important;
+    }
+
+    .top-site-outer .tile {
+        background: var(--tn-bg-highlight) !important;
+    }
+
+    .title {
+        color: var(--tn-fg) !important;
+    }
+}
+
+/* Scrollbars on all pages */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--tn-bg-highlight) var(--tn-bg-dark);
+}
+
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--tn-bg-dark);
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--tn-bg-highlight);
+    border-radius: 5px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--tn-border);
+}
+
+/* Selection styling */
+::selection {
+    background: #33467c !important;
+    color: var(--tn-fg) !important;
+}
+
+::-moz-selection {
+    background: #33467c !important;
+    color: var(--tn-fg) !important;
+}

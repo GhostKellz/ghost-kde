@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
+  <!-- Normal -->
+  <g id="minimize">
+    <circle cx="9" cy="9" r="8" fill="#ffc777"/>
+    <line x1="5" y1="9" x2="13" y2="9" stroke="#222436" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Hover -->
+  <g id="minimize-hover" transform="translate(20,0)">
+    <circle cx="9" cy="9" r="8" fill="#ffe0a0"/>
+    <line x1="5" y1="9" x2="13" y2="9" stroke="#222436" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Pressed -->
+  <g id="minimize-pressed" transform="translate(40,0)">
+    <circle cx="9" cy="9" r="8" fill="#daa050"/>
+    <line x1="5" y1="9" x2="13" y2="9" stroke="#222436" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Inactive -->
+  <g id="minimize-inactive" transform="translate(0,20)">
+    <circle cx="9" cy="9" r="8" fill="#444a73"/>
+  </g>
+</svg>

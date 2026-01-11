@@ -1,0 +1,30 @@
+[Desktop Entry]
+Name=Ghost Tokyo Night
+Comment=Tokyo Night theme for Yakuake dropdown terminal
+Author=GhostKellz
+
+[Skin]
+# Skin images
+Tabs=tabs
+Title=title
+
+# Tab bar
+TabBarPosition=Top
+TabBarMargin=0
+
+# Title bar
+TitleBarFocusButton=title/focus.svg
+TitleBarConfigButton=title/config.svg
+TitleBarQuitButton=title/quit.svg
+TitleBarText=Ghost
+
+# Colors
+BackgroundColor=#1a1b26
+BackgroundColorOpacity=95
+ForegroundColor=#c0caf5
+
+# Tab styling
+TabUnfocusedColor=#292e42
+TabFocusedColor=#7aa2f7
+TabUnfocusedTextColor=#565f89
+TabFocusedTextColor=#c0caf5

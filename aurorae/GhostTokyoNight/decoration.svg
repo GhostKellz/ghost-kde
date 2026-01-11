@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+  <defs>
+    <linearGradient id="titlebar-active" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1f2335"/>
+      <stop offset="100%" style="stop-color:#1a1b26"/>
+    </linearGradient>
+    <linearGradient id="titlebar-inactive" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#16161e"/>
+      <stop offset="100%" style="stop-color:#16161e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Active decoration -->
+  <g id="decoration-active">
+    <rect id="decoration-top-active" x="0" y="0" width="60" height="36" rx="10" ry="10" fill="url(#titlebar-active)"/>
+    <rect id="decoration-left-active" x="0" y="30" width="1" height="20" fill="#1a1b26"/>
+    <rect id="decoration-right-active" x="59" y="30" width="1" height="20" fill="#1a1b26"/>
+    <rect id="decoration-bottom-active" x="0" y="59" width="60" height="1" fill="#1a1b26"/>
+  </g>
+
+  <!-- Inactive decoration -->
+  <g id="decoration-inactive" transform="translate(70,0)">
+    <rect id="decoration-top-inactive" x="0" y="0" width="60" height="36" rx="10" ry="10" fill="url(#titlebar-inactive)"/>
+    <rect id="decoration-left-inactive" x="0" y="30" width="1" height="20" fill="#16161e"/>
+    <rect id="decoration-right-inactive" x="59" y="30" width="1" height="20" fill="#16161e"/>
+    <rect id="decoration-bottom-inactive" x="0" y="59" width="60" height="1" fill="#16161e"/>
+  </g>
+</svg>

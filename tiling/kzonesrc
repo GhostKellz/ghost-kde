@@ -1,0 +1,18 @@
+# KZones configuration for Ghost-KDE
+# FancyZones-style window snapping
+
+[General]
+enableZoneOverlay=true
+enableZoneSelector=true
+highlightTargetZone=true
+overlayHighlightColor=#7aa2f7
+rememberWindowGeometries=true
+zoneSelectorTrigger=0
+
+[Zones]
+# Default zone layout - can be customized via KZones UI
+# Zones are defined as percentage-based rectangles
+layout={"name":"Ghost Grid","zones":[{"x":0,"y":0,"width":50,"height":100},{"x":50,"y":0,"width":50,"height":50},{"x":50,"y":50,"width":50,"height":50}]}
+
+[Appearance]
+zoneOverlayOpacity=0.3

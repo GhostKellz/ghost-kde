@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "ckelley@ghostkellz.sh",
+                "Name": "GhostKellz"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "Description": "Ghost KDE Tokyo Moon - A softer, subdued dark Plasma theme based on Tokyo Night Moon",
+        "EnabledByDefault": true,
+        "Id": "GhostTokyoMoon",
+        "License": "MIT",
+        "Name": "Ghost Tokyo Moon",
+        "Version": "1.0",
+        "Website": "https://github.com/ghostkellz/ghost-kde"
+    },
+    "X-Plasma-API": "5.0"
+}

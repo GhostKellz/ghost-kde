@@ -1,0 +1,29 @@
+# Ghost KDE - GhostKellz Hacker Blue theme for Ghostty
+# Custom minty blue variant inspired by Tokyo Night Moon
+# Compatible with vivid ghost-hacker-blue theme
+
+background = 0d1117
+foreground = 57c7ff
+cursor-color = 57c7ff
+selection-background = 2d3f76
+selection-foreground = c8d3f5
+
+# Normal colors
+palette = 0=#222436
+palette = 1=#c53b53
+palette = 2=#c3e88d
+palette = 3=#ffc777
+palette = 4=#82aaff
+palette = 5=#c099ff
+palette = 6=#4fd6be
+palette = 7=#c0caf5
+
+# Bright colors
+palette = 8=#444a73
+palette = 9=#ff757f
+palette = 10=#98ec65
+palette = 11=#e5c07b
+palette = 12=#65bcff
+palette = 13=#fca7ea
+palette = 14=#7fffd4
+palette = 15=#c8d3f5

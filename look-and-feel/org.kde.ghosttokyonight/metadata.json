@@ -1,0 +1,23 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "",
+                "Name": "GhostKellz"
+            }
+        ],
+        "Category": "",
+        "Description": "Ghost Tokyo Night - A complete Tokyo Night theme for KDE Plasma",
+        "EnabledByDefault": true,
+        "Id": "org.kde.ghosttokyonight",
+        "License": "MIT",
+        "Name": "Ghost Tokyo Night",
+        "Version": "1.0",
+        "Website": "https://github.com/ghostkellz/ghost-kde"
+    },
+    "X-Plasma-MainScript": "defaults",
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "X-Plasma-LookAndFeelSettings": {
+        "SplashMainScript": "Splash.qml"
+    }
+}
