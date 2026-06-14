@@ -28,7 +28,7 @@
 
 Ghost KDE is a complete theming solution for KDE Plasma 6, featuring the beautiful [Tokyo Night](https://github.com/folke/tokyonight.nvim) color palette. One CLI/TUI tool to install everything - from boot splash to browser, terminal to desktop.
 
-**21 theme components** with one-click installation.
+**20 theme components** with one-click installation.
 
 ### Theme Variants
 
@@ -43,6 +43,7 @@ Ghost KDE is a complete theming solution for KDE Plasma 6, featuring the beautif
 - **Complete Theme Suite** - Desktop, login, boot, browser, terminal, shell
 - **Interactive TUI** - Beautiful interface for component selection
 - **Modular Installation** - Install only what you need
+- **Glass Effect** - Opt-in translucent/blurred surfaces via one opacity knob (`--translucent`)
 - **Backup & Restore** - Save your current theme before switching
 - **One-Click Apply** - Instantly activate all theme components
 - **Multi-App Support** - Ghostty, Firefox, Konsole, Starship, P10k
@@ -128,6 +129,10 @@ ghost-kde install --component kvantum
 # Apply theme
 ghost-kde apply --variant night
 
+# Install with the translucent glass effect (88% opacity by default)
+ghost-kde install --translucent
+ghost-kde install --opacity 85   # explicit opacity, implies --translucent
+
 # Backup current settings
 ghost-kde backup
 
@@ -185,8 +190,12 @@ source ~/.config/ghost-kde/shell/p10k-tokyonight.zsh
 
 ## Documentation
 
-- [Installation Guide](docs/INSTALL.md)
-- [Customization Guide](docs/CUSTOMIZATION.md)
+- [Documentation Index](docs/README.md)
+- [Installation Guide](docs/getting-started/installation.md)
+- [Customization Guide](docs/getting-started/customization.md)
+- [Command Reference](docs/reference/commands.md)
+- [Components](docs/reference/components.md)
+- [Troubleshooting](docs/troubleshooting.md)
 
 ## Project Structure
 
@@ -214,14 +223,15 @@ ghost-kde/
 
 ## Requirements
 
-- KDE Plasma 6
-- Rust 1.70+ (for building)
+- KDE Plasma 6 (tested against Plasma 6.6)
+- Rust 1.90+ with the 2024 edition (for building)
 - Kvantum (for Qt theming)
 - Optional: Ghostty, Starship, Powerlevel10k
 
 ## Contributing
 
-Contributions welcome! Please open an issue or PR.
+Contributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and
+[SECURITY.md](SECURITY.md) for reporting security issues.
 
 ## Credits
 

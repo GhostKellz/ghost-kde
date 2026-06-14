@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "version": "1.0.0",
+  "name": "Ghost Tokyo Storm",
+  "description": "Tokyo Night Storm color theme for Chromium, Brave, and Chrome (Ghost KDE). Color only - Chromium does not support translucent chrome.",
+  "theme": {
+    "colors": {
+      "frame": [36, 40, 59],
+      "frame_inactive": [26, 29, 43],
+      "toolbar": [36, 40, 59],
+      "toolbar_text": [192, 202, 245],
+      "toolbar_button_icon": [122, 162, 247],
+      "tab_text": [192, 202, 245],
+      "tab_background_text": [169, 177, 214],
+      "bookmark_text": [192, 202, 245],
+      "omnibox_background": [26, 29, 43],
+      "omnibox_text": [192, 202, 245],
+      "ntp_background": [36, 40, 59],
+      "ntp_text": [192, 202, 245],
+      "ntp_link": [122, 162, 247]
+    },
+    "tints": {
+      "buttons": [-1, -1, -1]
+    },
+    "properties": {
+      "ntp_logo_alternate": 1
+    }
+  }
+}

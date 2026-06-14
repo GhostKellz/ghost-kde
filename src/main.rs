@@ -16,14 +16,30 @@ fn main() -> Result<()> {
     let cli = Cli::parse();
 
     match cli.command {
-        Some(Commands::Install { variant, component, apply }) => {
-            installer::install(&variant, component.as_deref())?;
+        Some(Commands::Install {
+            variant,
+            component,
+            apply,
+            translucent,
+            opacity,
+        }) => {
+            let glass_on = translucent || opacity.is_some();
+            let glass_opacity = opacity.unwrap_or(88);
+            installer::install(&variant, component.as_deref(), glass_on, glass_opacity)?;
             if apply {
-                installer::apply(&variant)?;
+                installer::apply(&variant, glass_on, glass_opacity)?;
             }
         }
-        Some(Commands::Apply { variant }) => {
-            installer::apply(&variant)?;
+        Some(Commands::Apply {
+            variant,
+            translucent,
+            opacity,
+        }) => {
+            // Re-use the stored glass setting unless overridden on the CLI.
+            let cfg = config::Config::load().unwrap_or_default();
+            let glass_on = translucent || opacity.is_some() || cfg.translucent;
+            let glass_opacity = opacity.unwrap_or(cfg.opacity);
+            installer::apply(&variant, glass_on, glass_opacity)?;
         }
         Some(Commands::Uninstall { component }) => {
             installer::uninstall(component.as_deref())?;

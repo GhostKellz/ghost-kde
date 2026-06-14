@@ -3,7 +3,7 @@ use clap::{Parser, Subcommand, ValueEnum};
 #[derive(Parser)]
 #[command(name = "ghost-kde")]
 #[command(author = "GhostKellz")]
-#[command(version = "0.1.0")]
+#[command(version)]
 #[command(about = "Ghost KDE Theme", long_about = None)]
 #[command(propagate_version = true)]
 pub struct Cli {
@@ -30,6 +30,14 @@ pub enum Commands {
         /// Apply theme immediately after installing
         #[arg(short, long)]
         apply: bool,
+
+        /// Enable the translucent "glass" effect (defaults opacity to 88)
+        #[arg(short = 't', long)]
+        translucent: bool,
+
+        /// Window opacity 0-100 for the glass effect (implies --translucent)
+        #[arg(short = 'o', long, value_parser = clap::value_parser!(u8).range(0..=100))]
+        opacity: Option<u8>,
     },
 
     /// Apply installed theme to current session
@@ -37,6 +45,14 @@ pub enum Commands {
         /// Theme variant to apply
         #[arg(short, long, value_enum, default_value = "night")]
         variant: ThemeVariant,
+
+        /// Enable the translucent "glass" effect (defaults opacity to 88)
+        #[arg(short = 't', long)]
+        translucent: bool,
+
+        /// Window opacity 0-100 for the glass effect (implies --translucent)
+        #[arg(short = 'o', long, value_parser = clap::value_parser!(u8).range(0..=100))]
+        opacity: Option<u8>,
     },
 
     /// Uninstall theme components

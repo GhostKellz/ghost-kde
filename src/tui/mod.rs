@@ -4,9 +4,9 @@ use color_eyre::Result;
 use crossterm::{
     event::{self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyEventKind},
     execute,
-    terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
+    terminal::{EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode},
 };
-use ratatui::{backend::CrosstermBackend, Terminal};
+use ratatui::{Terminal, backend::CrosstermBackend};
 use std::io;
 
 use crate::cli::ThemeVariant;
@@ -23,14 +23,16 @@ pub struct App {
     pub list_state: usize,
     pub installing: bool,
     pub status_message: Option<String>,
+    pub translucent: bool,
+    pub opacity: u8,
 }
 
 impl App {
     pub fn new() -> Result<Self> {
-        let component_states: Vec<(Component, bool)> = Component::all()
-            .iter()
-            .map(|c| (*c, true))
-            .collect();
+        let component_states: Vec<(Component, bool)> =
+            Component::all().iter().map(|c| (*c, true)).collect();
+
+        let config = crate::config::Config::load().unwrap_or_default();
 
         Ok(Self {
             running: true,
@@ -41,6 +43,8 @@ impl App {
             list_state: 0,
             installing: false,
             status_message: None,
+            translucent: config.translucent,
+            opacity: config.opacity,
         })
     }
 
@@ -71,12 +75,11 @@ impl App {
         while self.running {
             terminal.draw(|f| ui::draw(f, self))?;
 
-            if event::poll(std::time::Duration::from_millis(100))? {
-                if let Event::Key(key) = event::read()? {
-                    if key.kind == KeyEventKind::Press {
-                        self.handle_key(key.code);
-                    }
-                }
+            if event::poll(std::time::Duration::from_millis(100))?
+                && let Event::Key(key) = event::read()?
+                && key.kind == KeyEventKind::Press
+            {
+                self.handle_key(key.code);
             }
         }
         Ok(())
@@ -92,7 +95,11 @@ impl App {
                 self.list_state = 0;
             }
             KeyCode::BackTab => {
-                self.selected_tab = if self.selected_tab == 0 { 2 } else { self.selected_tab - 1 };
+                self.selected_tab = if self.selected_tab == 0 {
+                    2
+                } else {
+                    self.selected_tab - 1
+                };
                 self.list_state = 0;
             }
 
@@ -100,7 +107,11 @@ impl App {
             KeyCode::Up | KeyCode::Char('k') => {
                 let max = self.current_list_len();
                 if max > 0 {
-                    self.list_state = if self.list_state == 0 { max - 1 } else { self.list_state - 1 };
+                    self.list_state = if self.list_state == 0 {
+                        max - 1
+                    } else {
+                        self.list_state - 1
+                    };
                 }
             }
             KeyCode::Down | KeyCode::Char('j') => {
@@ -120,6 +131,16 @@ impl App {
             KeyCode::Char('2') => self.selected_variant = ThemeVariant::Storm,
             KeyCode::Char('3') => self.selected_variant = ThemeVariant::Moon,
 
+            // Toggle translucent "glass" effect
+            KeyCode::Char('t') => {
+                self.translucent = !self.translucent;
+                self.status_message = Some(if self.translucent {
+                    format!("Glass effect ON ({}% opacity)", self.opacity)
+                } else {
+                    "Glass effect OFF".to_string()
+                });
+            }
+
             // Install
             KeyCode::Char('i') => self.start_install(),
 
@@ -132,9 +153,9 @@ impl App {
 
     fn current_list_len(&self) -> usize {
         match self.selected_tab {
-            0 => 3,  // Variants
+            0 => 3, // Variants
             1 => self.component_states.len(),
-            2 => 2,  // Layouts
+            2 => 2, // Layouts
             _ => 0,
         }
     }
@@ -173,7 +194,8 @@ impl App {
         self.status_message = Some("Installing selected components...".to_string());
 
         // Get enabled components
-        let enabled: Vec<_> = self.component_states
+        let enabled: Vec<_> = self
+            .component_states
             .iter()
             .filter(|(_, e)| *e)
             .map(|(c, _)| c.name())
@@ -190,7 +212,12 @@ impl App {
 
         // Install each selected component
         for component_name in &enabled {
-            match installer::install(&self.selected_variant, Some(component_name)) {
+            match installer::install(
+                &self.selected_variant,
+                Some(component_name),
+                self.translucent,
+                self.opacity,
+            ) {
                 Ok(_) => success_count += 1,
                 Err(_) => fail_count += 1,
             }
@@ -216,7 +243,7 @@ impl App {
     fn apply_theme(&mut self) {
         self.status_message = Some("Applying theme...".to_string());
 
-        match installer::apply(&self.selected_variant) {
+        match installer::apply(&self.selected_variant, self.translucent, self.opacity) {
             Ok(_) => {
                 self.status_message = Some(format!(
                     "Theme {} applied! Log out to see all changes.",

@@ -1,12 +1,11 @@
 # Build
 /target
 target/
-Cargo.lock
 **/*.rs.bk
+tasks/
 
 # Dev notes
-TODO.md
-DEVELOPMENT_ROADMAP.md
+
 CLAUDE.md
 
 # Reference materials

@@ -7,6 +7,17 @@ pub struct Config {
     pub installed_components: Vec<String>,
     pub panel_layout: PanelLayout,
     pub icon_theme: String,
+    /// Whether the translucent "glass" effect is enabled.
+    #[serde(default)]
+    pub translucent: bool,
+    /// Window opacity percentage (0-100) used when `translucent` is on.
+    #[serde(default = "default_opacity")]
+    pub opacity: u8,
+}
+
+/// Default window opacity for the glass effect (subtle).
+fn default_opacity() -> u8 {
+    88
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone, Copy, PartialEq)]
@@ -24,6 +35,8 @@ impl Default for Config {
             installed_components: Vec::new(),
             panel_layout: PanelLayout::WindowsCentered,
             icon_theme: "TokyoNight-SE".to_string(),
+            translucent: false,
+            opacity: default_opacity(),
         }
     }
 }
@@ -31,7 +44,8 @@ impl Default for Config {
 impl Config {
     pub fn config_path() -> PathBuf {
         dirs::config_dir()
-            .unwrap_or_else(|| PathBuf::from("~/.config"))
+            .or_else(|| dirs::home_dir().map(|h| h.join(".config")))
+            .unwrap_or_else(|| PathBuf::from(".config"))
             .join("ghost-kde")
             .join("config.toml")
     }
@@ -103,14 +117,6 @@ impl InstallPaths {
 
     pub fn konsole(&self) -> PathBuf {
         self.local_share.join("konsole")
-    }
-
-    pub fn gtk3(&self) -> PathBuf {
-        self.local_share.join("themes")
-    }
-
-    pub fn gtk4(&self) -> PathBuf {
-        self.config.join("gtk-4.0")
     }
 }
 

@@ -1,5 +1,3 @@
-use crate::cli::ThemeVariant;
-
 /// Available theme components
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Component {
@@ -102,7 +100,10 @@ impl Component {
     }
 
     pub fn requires_root(&self) -> bool {
-        matches!(self, Component::Sddm | Component::Fonts | Component::Plymouth | Component::Grub)
+        matches!(
+            self,
+            Component::Sddm | Component::Fonts | Component::Plymouth | Component::Grub
+        )
     }
 
     pub fn from_name(name: &str) -> Option<Self> {
@@ -144,80 +145,20 @@ pub fn list_components() {
 
     println!("  Components:");
     for component in Component::all() {
-        let root_marker = if component.requires_root() { " [root]" } else { "" };
-        println!("    • {:15} - {}{}", component.name(), component.display_name(), root_marker);
+        let root_marker = if component.requires_root() {
+            " [root]"
+        } else {
+            ""
+        };
+        println!(
+            "    • {:15} - {}{}",
+            component.name(),
+            component.display_name(),
+            root_marker
+        );
     }
 
     println!("\n  Panel Layouts:");
     println!("    • windows-centered - Centered taskbar with Arch start button");
     println!("    • gnome-macos      - Top bar with dock\n");
-}
-
-/// Tokyo Night color palette
-pub struct TokyoNightColors {
-    pub bg: &'static str,
-    pub bg_dark: &'static str,
-    pub bg_highlight: &'static str,
-    pub fg: &'static str,
-    pub fg_dark: &'static str,
-    pub blue: &'static str,
-    pub cyan: &'static str,
-    pub magenta: &'static str,
-    pub purple: &'static str,
-    pub orange: &'static str,
-    pub yellow: &'static str,
-    pub green: &'static str,
-    pub red: &'static str,
-}
-
-impl TokyoNightColors {
-    pub fn for_variant(variant: &ThemeVariant) -> Self {
-        match variant {
-            ThemeVariant::Night => Self {
-                bg: "#1a1b26",
-                bg_dark: "#16161e",
-                bg_highlight: "#292e42",
-                fg: "#c0caf5",
-                fg_dark: "#a9b1d6",
-                blue: "#7aa2f7",
-                cyan: "#7dcfff",
-                magenta: "#bb9af7",
-                purple: "#9d7cd8",
-                orange: "#ff9e64",
-                yellow: "#e0af68",
-                green: "#9ece6a",
-                red: "#f7768e",
-            },
-            ThemeVariant::Storm => Self {
-                bg: "#24283b",
-                bg_dark: "#1f2335",
-                bg_highlight: "#292e42",
-                fg: "#c0caf5",
-                fg_dark: "#a9b1d6",
-                blue: "#7aa2f7",
-                cyan: "#7dcfff",
-                magenta: "#bb9af7",
-                purple: "#9d7cd8",
-                orange: "#ff9e64",
-                yellow: "#e0af68",
-                green: "#9ece6a",
-                red: "#f7768e",
-            },
-            ThemeVariant::Moon => Self {
-                bg: "#222436",
-                bg_dark: "#1e2030",
-                bg_highlight: "#2f334d",
-                fg: "#c8d3f5",
-                fg_dark: "#828bb8",
-                blue: "#82aaff",
-                cyan: "#86e1fc",
-                magenta: "#c099ff",
-                purple: "#fca7ea",
-                orange: "#ff966c",
-                yellow: "#ffc777",
-                green: "#c3e88d",
-                red: "#ff757f",
-            },
-        }
-    }
 }

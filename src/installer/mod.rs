@@ -3,7 +3,7 @@ mod copy;
 use crate::cli::ThemeVariant;
 use crate::config::{Config, InstallPaths};
 use crate::theme::Component;
-use color_eyre::{eyre::eyre, Result};
+use color_eyre::{Result, eyre::eyre};
 use std::path::Path;
 use std::process::Command;
 
@@ -13,7 +13,7 @@ pub use copy::copy_dir_recursive;
 #[derive(Debug, Clone)]
 pub struct IconTheme {
     pub name: &'static str,
-    pub package: &'static str,  // pacman/yay package name
+    pub package: &'static str, // pacman/yay package name
     pub git_url: &'static str,
 }
 
@@ -52,7 +52,6 @@ impl IconTheme {
 pub struct CursorTheme {
     pub name: &'static str,
     pub package: &'static str,
-    pub git_url: &'static str,
 }
 
 impl CursorTheme {
@@ -60,22 +59,18 @@ impl CursorTheme {
         CursorTheme {
             name: "Bibata-Modern-Classic",
             package: "bibata-cursor-theme",
-            git_url: "https://github.com/ful1e5/Bibata_Cursor",
         },
         CursorTheme {
             name: "Capitaine",
             package: "capitaine-cursors",
-            git_url: "https://github.com/keeferrourke/capitaine-cursors",
         },
         CursorTheme {
             name: "Vimix",
             package: "vimix-cursors",
-            git_url: "https://github.com/vinceliuice/Vimix-cursors",
         },
         CursorTheme {
             name: "Catppuccin-Mocha-Dark",
             package: "catppuccin-cursors-mocha",
-            git_url: "https://github.com/catppuccin/cursors",
         },
     ];
 
@@ -89,7 +84,6 @@ impl CursorTheme {
 #[derive(Debug, Clone)]
 pub struct YakuakeSkin {
     pub name: &'static str,
-    pub description: &'static str,
     pub git_url: &'static str,
     pub is_bundled: bool,
 }
@@ -98,41 +92,31 @@ impl YakuakeSkin {
     pub const AVAILABLE: &'static [YakuakeSkin] = &[
         YakuakeSkin {
             name: "GhostTokyoNight",
-            description: "Tokyo Night theme (bundled)",
             git_url: "",
             is_bundled: true,
         },
         YakuakeSkin {
             name: "Slot-Dark",
-            description: "Clean minimal dark skin",
             git_url: "https://github.com/diegons490/Yakuake-Slot-Dark",
             is_bundled: false,
         },
         YakuakeSkin {
             name: "Qogir-Materia-Dark",
-            description: "Material design dark skin",
             git_url: "https://github.com/diegons490/Yakuake-Qogir-Materia-Dark",
             is_bundled: false,
         },
         YakuakeSkin {
             name: "Sweet",
-            description: "Sweet KDE matching skin",
             git_url: "https://github.com/VitoFe/yakuake-sweet-skin",
             is_bundled: false,
         },
     ];
-
-    /// Get default Yakuake skin
-    pub fn default() -> &'static str {
-        "GhostTokyoNight"
-    }
 }
 
 /// Available KWin tiling scripts that can be installed
 #[derive(Debug, Clone)]
 pub struct TilingScript {
     pub name: &'static str,
-    pub description: &'static str,
     pub git_url: &'static str,
     pub aur_package: &'static str,
 }
@@ -141,19 +125,16 @@ impl TilingScript {
     pub const AVAILABLE: &'static [TilingScript] = &[
         TilingScript {
             name: "krohnkite",
-            description: "Dynamic tiling with i3-like features",
             git_url: "https://github.com/anametologin/krohnkite",
             aur_package: "kwin-scripts-krohnkite",
         },
         TilingScript {
             name: "polonium",
-            description: "Autotile using KWin 6 features",
             git_url: "https://github.com/zeroxoneafour/polonium",
             aur_package: "kwin-scripts-polonium",
         },
         TilingScript {
             name: "kzones",
-            description: "FancyZones-style window snapping",
             git_url: "https://github.com/gerritdevriese/kzones",
             aur_package: "kwin-scripts-kzones",
         },
@@ -188,15 +169,19 @@ fn sddm_theme_name(variant: &ThemeVariant) -> String {
 }
 
 /// Install theme components
-pub fn install(variant: &ThemeVariant, component: Option<&str>) -> Result<()> {
+pub fn install(
+    variant: &ThemeVariant,
+    component: Option<&str>,
+    translucent: bool,
+    opacity: u8,
+) -> Result<()> {
     let paths = InstallPaths::new();
     let source_dir = find_source_dir()?;
 
     println!("\n  Installing Ghost-KDE ({})\n", variant);
 
     let components: Vec<Component> = if let Some(name) = component {
-        vec![Component::from_name(name)
-            .ok_or_else(|| eyre!("Unknown component: {}", name))?]
+        vec![Component::from_name(name).ok_or_else(|| eyre!("Unknown component: {}", name))?]
     } else {
         Component::all().to_vec()
     };
@@ -208,7 +193,16 @@ pub fn install(variant: &ThemeVariant, component: Option<&str>) -> Result<()> {
         }
 
         print!("  • Installing {}...", comp.display_name());
-        match install_component(&source_dir, &paths, variant, comp) {
+        match install_component(&source_dir, &paths, variant, comp, translucent) {
+            Ok(_) => println!(" ✓"),
+            Err(e) => println!(" ✗ ({})", e),
+        }
+    }
+
+    // Apply the translucent "glass" effect to the components we just installed.
+    if translucent {
+        print!("  • Applying glass effect ({}% opacity)...", opacity);
+        match apply_translucency(&paths, variant, opacity, &components) {
             Ok(_) => println!(" ✓"),
             Err(e) => println!(" ✗ ({})", e),
         }
@@ -218,6 +212,8 @@ pub fn install(variant: &ThemeVariant, component: Option<&str>) -> Result<()> {
     let mut config = Config::load().unwrap_or_default();
     config.theme_variant = variant.to_string();
     config.installed_components = components.iter().map(|c| c.name().to_string()).collect();
+    config.translucent = translucent;
+    config.opacity = opacity;
     config.save()?;
 
     println!("\n  Installation complete!");
@@ -227,7 +223,7 @@ pub fn install(variant: &ThemeVariant, component: Option<&str>) -> Result<()> {
 }
 
 /// Apply the installed theme to the current session
-pub fn apply(variant: &ThemeVariant) -> Result<()> {
+pub fn apply(variant: &ThemeVariant, translucent: bool, opacity: u8) -> Result<()> {
     println!("\n  Applying Ghost-KDE ({}) theme...\n", variant);
 
     let name = theme_name(variant);
@@ -277,9 +273,7 @@ pub fn apply(variant: &ThemeVariant) -> Result<()> {
     let aurorae_theme = format!("__aurorae__svg__{}", name);
     if run_kwriteconfig("kwinrc", "org.kde.kdecoration2", "theme", &aurorae_theme) {
         // Reload KWin
-        let _ = Command::new("qdbus")
-            .args(["org.kde.KWin", "/KWin", "reconfigure"])
-            .output();
+        reload_kwin();
         println!(" ✓");
     } else {
         println!(" ✗");
@@ -298,10 +292,37 @@ pub fn apply(variant: &ThemeVariant) -> Result<()> {
     // Set Konsole profile
     print!("  • Setting Konsole color scheme...");
     let konsole_profile = format!("{}.colorscheme", name);
-    if run_kwriteconfig("konsolerc", "Desktop Entry", "DefaultProfile", &konsole_profile) {
+    if run_kwriteconfig(
+        "konsolerc",
+        "Desktop Entry",
+        "DefaultProfile",
+        &konsole_profile,
+    ) {
         println!(" ✓");
     } else {
         println!(" ✗");
+    }
+
+    // Translucent "glass" effect: enable KWin blur and re-inject opacity into
+    // the installed component configs so a bare `apply` reflects the setting.
+    if translucent {
+        print!("  • Enabling glass effect ({}% opacity)...", opacity);
+        let paths = InstallPaths::new();
+        let installed: Vec<Component> = Config::load()
+            .map(|c| {
+                c.installed_components
+                    .iter()
+                    .filter_map(|n| Component::from_name(n))
+                    .collect()
+            })
+            .unwrap_or_else(|_| Component::all().to_vec());
+        let _ = apply_translucency(&paths, variant, opacity, &installed);
+        if run_kwriteconfig("kwinrc", "Plugins", "blurEnabled", "true") {
+            reload_kwin();
+            println!(" ✓");
+        } else {
+            println!(" ✗ (could not enable KWin blur)");
+        }
     }
 
     println!("\n  Theme applied!");
@@ -319,24 +340,185 @@ fn run_command(cmd: &str, args: &[&str]) -> bool {
         .unwrap_or(false)
 }
 
-/// Write a KDE config value using kwriteconfig6 (or kwriteconfig5 fallback)
+/// Write a KDE config value using kwriteconfig6 (Plasma 6).
 fn run_kwriteconfig(file: &str, group: &str, key: &str, value: &str) -> bool {
-    // Try kwriteconfig6 first (Plasma 6)
-    if Command::new("kwriteconfig6")
+    Command::new("kwriteconfig6")
         .args(["--file", file, "--group", group, "--key", key, value])
         .output()
         .map(|o| o.status.success())
         .unwrap_or(false)
-    {
-        return true;
-    }
+}
 
-    // Fallback to kwriteconfig5 (Plasma 5)
-    Command::new("kwriteconfig5")
-        .args(["--file", file, "--group", group, "--key", key, value])
-        .output()
-        .map(|o| o.status.success())
-        .unwrap_or(false)
+/// Ask KWin to reload its configuration so new decorations, scripts, or
+/// settings take effect (Plasma 6 uses the versioned `qdbus6` binary).
+fn reload_kwin() {
+    let _ = Command::new("qdbus6")
+        .args(["org.kde.KWin", "/KWin", "reconfigure"])
+        .output();
+}
+
+/// Create the parent directory of `path` if it has one.
+fn create_parent_dir(path: impl AsRef<Path>) -> Result<()> {
+    if let Some(parent) = path.as_ref().parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    Ok(())
+}
+
+/// Inject the translucent "glass" effect into the installed component configs.
+///
+/// `opacity` is the desired window opacity as a percentage (0-100); each
+/// surface translates it into its own representation. Idempotent: re-running
+/// with a different value simply rewrites the same keys.
+fn apply_translucency(
+    paths: &InstallPaths,
+    variant: &ThemeVariant,
+    opacity: u8,
+    components: &[Component],
+) -> Result<()> {
+    let opacity = opacity.min(100);
+    let name = theme_name(variant);
+
+    for comp in components {
+        match comp {
+            Component::Kvantum => {
+                let cfg = paths.kvantum().join(&name).join(format!("{name}.kvconfig"));
+                if cfg.exists() {
+                    set_kvantum_opacity(&cfg, opacity)?;
+                }
+            }
+            Component::Konsole => {
+                let scheme = paths.konsole().join(format!("{name}.colorscheme"));
+                if scheme.exists() {
+                    set_konsole_opacity(&scheme, opacity)?;
+                }
+            }
+            Component::Aurorae => {
+                let svg = paths.aurorae().join(&name).join("decoration.svg");
+                if svg.exists() {
+                    set_aurorae_opacity(&svg, opacity)?;
+                }
+            }
+            Component::Ghostty => {
+                write_ghostty_glass(&paths.config.join("ghostty"), opacity)?;
+            }
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
+/// Set Kvantum's `reduce_window_opacity` (a *reduction* percentage, so the
+/// stored value is `100 - opacity`).
+fn set_kvantum_opacity(path: &Path, opacity: u8) -> Result<()> {
+    let reduce = 100u8.saturating_sub(opacity);
+    let content = std::fs::read_to_string(path)?;
+    let trailing_newline = content.ends_with('\n');
+    let mut joined = content
+        .lines()
+        .map(|line| {
+            if line.trim_start().starts_with("reduce_window_opacity") {
+                format!("reduce_window_opacity={reduce}")
+            } else {
+                line.to_string()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    if trailing_newline {
+        joined.push('\n');
+    }
+    std::fs::write(path, joined)?;
+    Ok(())
+}
+
+/// Set a Konsole colorscheme's `[General]` `Opacity` (0.0-1.0) and enable `Blur`.
+fn set_konsole_opacity(path: &Path, opacity: u8) -> Result<()> {
+    let frac = format!("{:.2}", f32::from(opacity) / 100.0);
+    let content = std::fs::read_to_string(path)?;
+    let trailing_newline = content.ends_with('\n');
+    let mut joined = content
+        .lines()
+        .map(|line| {
+            let trimmed = line.trim_start();
+            if trimmed.starts_with("Opacity=") {
+                format!("Opacity={frac}")
+            } else if trimmed.starts_with("Blur=") {
+                "Blur=true".to_string()
+            } else {
+                line.to_string()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    if trailing_newline {
+        joined.push('\n');
+    }
+    std::fs::write(path, joined)?;
+    Ok(())
+}
+
+/// Add `fill-opacity` to the Aurorae titlebar rects so KWin's blur shows
+/// through. Targets only the titlebar elements, leaving buttons opaque.
+fn set_aurorae_opacity(path: &Path, opacity: u8) -> Result<()> {
+    let frac = format!("{:.2}", f32::from(opacity) / 100.0);
+    let content = std::fs::read_to_string(path)?;
+    let trailing_newline = content.ends_with('\n');
+    let mut joined = content
+        .lines()
+        .map(|line| {
+            if line.contains("id=\"decoration-top-active\"")
+                || line.contains("id=\"decoration-top-inactive\"")
+            {
+                set_svg_fill_opacity(line, &frac)
+            } else {
+                line.to_string()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    if trailing_newline {
+        joined.push('\n');
+    }
+    std::fs::write(path, joined)?;
+    Ok(())
+}
+
+/// Insert or replace a `fill-opacity="..."` attribute on a single SVG element
+/// line. Idempotent.
+fn set_svg_fill_opacity(line: &str, frac: &str) -> String {
+    let attr = format!("fill-opacity=\"{frac}\"");
+    if let Some(start) = line.find("fill-opacity=\"") {
+        // Replace the existing value.
+        let after = &line[start + "fill-opacity=\"".len()..];
+        if let Some(end) = after.find('"') {
+            let tail = &after[end + 1..];
+            return format!("{}{attr}{tail}", &line[..start]);
+        }
+        line.to_string()
+    } else if let Some(pos) = line.find("/>") {
+        // Insert before the self-closing bracket.
+        format!("{} {attr}{}", &line[..pos].trim_end(), &line[pos..])
+    } else {
+        line.to_string()
+    }
+}
+
+/// Write the opt-in Ghostty glass fragment. The user includes it from their
+/// own config with `config-file = ghost-glass.conf`; we never edit their
+/// main config.
+fn write_ghostty_glass(ghostty_dir: &Path, opacity: u8) -> Result<()> {
+    let frac = format!("{:.2}", f32::from(opacity) / 100.0);
+    std::fs::create_dir_all(ghostty_dir)?;
+    let body = format!(
+        "# Ghost KDE glass effect.\n\
+         # Opt in by adding this line to your Ghostty config:\n\
+         #   config-file = ghost-glass.conf\n\
+         background-opacity = {frac}\n\
+         background-blur = true\n"
+    );
+    std::fs::write(ghostty_dir.join("ghost-glass.conf"), body)?;
+    Ok(())
 }
 
 /// Uninstall theme components
@@ -347,8 +529,7 @@ pub fn uninstall(component: Option<&str>) -> Result<()> {
     println!("\n  Uninstalling Ghost-KDE\n");
 
     let components: Vec<Component> = if let Some(name) = component {
-        vec![Component::from_name(name)
-            .ok_or_else(|| eyre!("Unknown component: {}", name))?]
+        vec![Component::from_name(name).ok_or_else(|| eyre!("Unknown component: {}", name))?]
     } else {
         config
             .installed_components
@@ -397,6 +578,7 @@ fn install_component(
     paths: &InstallPaths,
     variant: &ThemeVariant,
     component: &Component,
+    translucent: bool,
 ) -> Result<()> {
     let name = theme_name(variant);
 
@@ -404,7 +586,7 @@ fn install_component(
         Component::Aurorae => {
             let src = source.join("aurorae").join(&name);
             let dst = paths.aurorae().join(&name);
-            std::fs::create_dir_all(dst.parent().unwrap())?;
+            create_parent_dir(&dst)?;
             copy_dir_recursive(&src, &dst)?;
         }
         Component::Plasma => {
@@ -412,21 +594,21 @@ fn install_component(
             let src = source.join("plasma/desktoptheme").join(&name);
             if src.exists() {
                 let dst = paths.plasma_desktoptheme().join(&name);
-                std::fs::create_dir_all(dst.parent().unwrap())?;
+                create_parent_dir(&dst)?;
                 copy_dir_recursive(&src, &dst)?;
             }
         }
         Component::Kvantum => {
             let src = source.join("kvantum").join(&name);
             let dst = paths.kvantum().join(&name);
-            std::fs::create_dir_all(dst.parent().unwrap())?;
+            create_parent_dir(&dst)?;
             copy_dir_recursive(&src, &dst)?;
         }
         Component::LookAndFeel => {
             let laf = laf_name(variant);
             let src = source.join("look-and-feel").join(&laf);
             let dst = paths.look_and_feel().join(&laf);
-            std::fs::create_dir_all(dst.parent().unwrap())?;
+            create_parent_dir(&dst)?;
             copy_dir_recursive(&src, &dst)?;
         }
         Component::ColorScheme => {
@@ -438,9 +620,10 @@ fn install_component(
                 for entry in std::fs::read_dir(&src)? {
                     let entry = entry?;
                     let path = entry.path();
-                    if path.extension().map_or(false, |e| e == "colors") {
-                        let dest_file = dst.join(path.file_name().unwrap());
-                        std::fs::copy(&path, &dest_file)?;
+                    if path.extension().is_some_and(|e| e == "colors")
+                        && let Some(name) = path.file_name()
+                    {
+                        std::fs::copy(&path, dst.join(name))?;
                     }
                 }
             }
@@ -458,7 +641,7 @@ fn install_component(
             } else if src.exists() {
                 // Copy to local share for user to manually install with sudo
                 let dst = paths.local_share.join("sddm/themes").join(&sddm_name);
-                std::fs::create_dir_all(dst.parent().unwrap())?;
+                create_parent_dir(&dst)?;
                 copy_dir_recursive(&src, &dst)?;
             }
         }
@@ -508,9 +691,10 @@ fn install_component(
                 for entry in std::fs::read_dir(&src)? {
                     let entry = entry?;
                     let path = entry.path();
-                    if path.extension().map_or(false, |e| e == "yml") {
-                        let dest_file = dst.join(path.file_name().unwrap());
-                        std::fs::copy(&path, &dest_file)?;
+                    if path.extension().is_some_and(|e| e == "yml")
+                        && let Some(name) = path.file_name()
+                    {
+                        std::fs::copy(&path, dst.join(name))?;
                     }
                 }
             }
@@ -532,18 +716,25 @@ fn install_component(
             let src = source.join("firefox");
             if src.exists() {
                 // Try to find Firefox profile directory
+                // When the glass effect is on, prefer the translucent
+                // stylesheet but still install it as `userChrome.css`.
+                let chrome_src = if translucent && src.join("userChrome-glass.css").exists() {
+                    "userChrome-glass.css"
+                } else {
+                    "userChrome.css"
+                };
                 if let Some(firefox_profiles) = find_firefox_profiles() {
                     for profile_path in firefox_profiles {
                         let chrome_dir = profile_path.join("chrome");
                         std::fs::create_dir_all(&chrome_dir)?;
 
-                        // Copy userChrome.css and userContent.css
-                        for file in ["userChrome.css", "userContent.css"] {
-                            let src_file = src.join(file);
-                            if src_file.exists() {
-                                let dst_file = chrome_dir.join(file);
-                                std::fs::copy(&src_file, &dst_file)?;
-                            }
+                        let src_chrome = src.join(chrome_src);
+                        if src_chrome.exists() {
+                            std::fs::copy(&src_chrome, chrome_dir.join("userChrome.css"))?;
+                        }
+                        let src_content = src.join("userContent.css");
+                        if src_content.exists() {
+                            std::fs::copy(&src_content, chrome_dir.join("userContent.css"))?;
                         }
                     }
                 } else {
@@ -552,6 +743,20 @@ fn install_component(
                     std::fs::create_dir_all(&dst)?;
                     copy_dir_recursive(&src, &dst)?;
                 }
+            }
+
+            // Stage the Chromium/Brave color theme for manual loading
+            // (Chromium themes must be loaded by the browser, not copied into
+            // place). Color only - Chromium has no translucent-chrome support.
+            let chrome_theme = sddm_theme_name(variant);
+            let chrome_src = source.join("browsers/chrome").join(&chrome_theme);
+            if chrome_src.exists() {
+                let dst = paths
+                    .local_share
+                    .join("ghost-kde/chrome-themes")
+                    .join(&chrome_theme);
+                create_parent_dir(&dst)?;
+                copy_dir_recursive(&chrome_src, &dst)?;
             }
         }
         Component::Plymouth => {
@@ -568,13 +773,11 @@ fn install_component(
                     .output();
 
                 // Rebuild initramfs (Arch Linux)
-                let _ = Command::new("mkinitcpio")
-                    .args(["-P"])
-                    .output();
+                let _ = Command::new("mkinitcpio").args(["-P"]).output();
             } else if src.exists() {
                 // Copy to local share for user to manually install
                 let dst = paths.local_share.join("plymouth/themes/ghost-tokyonight");
-                std::fs::create_dir_all(dst.parent().unwrap())?;
+                create_parent_dir(&dst)?;
                 copy_dir_recursive(&src, &dst)?;
             }
         }
@@ -590,21 +793,19 @@ fn install_component(
                 let grub_theme_line = "GRUB_THEME=\"/boot/grub/themes/ghost-tokyonight/theme.txt\"";
                 let grub_default = std::path::Path::new("/etc/default/grub");
 
-                if grub_default.exists() {
-                    if let Ok(content) = std::fs::read_to_string(grub_default) {
-                        // Check if theme is already set
-                        if !content.contains("ghost-tokyonight") {
-                            // Append theme line (user should run update-grub after)
-                            let _ = std::fs::OpenOptions::new()
-                                .append(true)
-                                .open(grub_default)
-                                .and_then(|mut f| {
-                                    use std::io::Write;
-                                    writeln!(f, "\n# Ghost KDE Theme")?;
-                                    writeln!(f, "{}", grub_theme_line)
-                                });
-                        }
-                    }
+                if grub_default.exists()
+                    && let Ok(content) = std::fs::read_to_string(grub_default)
+                    && !content.contains("ghost-tokyonight")
+                {
+                    // Append theme line (user should run update-grub after)
+                    let _ = std::fs::OpenOptions::new()
+                        .append(true)
+                        .open(grub_default)
+                        .and_then(|mut f| {
+                            use std::io::Write;
+                            writeln!(f, "\n# Ghost KDE Theme")?;
+                            writeln!(f, "{}", grub_theme_line)
+                        });
                 }
 
                 // Regenerate GRUB config
@@ -614,7 +815,7 @@ fn install_component(
             } else if src.exists() {
                 // Copy to local share for user to manually install
                 let dst = paths.local_share.join("grub/themes/ghost-tokyonight");
-                std::fs::create_dir_all(dst.parent().unwrap())?;
+                create_parent_dir(&dst)?;
                 copy_dir_recursive(&src, &dst)?;
             }
         }
@@ -728,7 +929,12 @@ pub fn install_icon_theme(name: &str) -> Result<()> {
     let _ = std::fs::remove_dir_all(&temp_dir);
 
     Command::new("git")
-        .args(["clone", "--depth=1", theme.git_url, temp_dir.to_str().unwrap()])
+        .args([
+            "clone",
+            "--depth=1",
+            theme.git_url,
+            temp_dir.to_str().unwrap(),
+        ])
         .status()?;
 
     // Run install script if exists
@@ -806,7 +1012,12 @@ fn install_cursor_theme(name: &str) -> Result<()> {
             // Extract to icons directory
             std::fs::create_dir_all(&icons_dir)?;
             let _ = Command::new("tar")
-                .args(["-xf", tarball.to_str().unwrap(), "-C", icons_dir.to_str().unwrap()])
+                .args([
+                    "-xf",
+                    tarball.to_str().unwrap(),
+                    "-C",
+                    icons_dir.to_str().unwrap(),
+                ])
                 .status();
         }
 
@@ -844,7 +1055,13 @@ fn install_gtk_theme(variant: &ThemeVariant) -> Result<()> {
     let install_script = temp_dir.join("themes/install.sh");
     if install_script.exists() {
         let result = Command::new("bash")
-            .args([install_script.to_str().unwrap(), "-c", color, "-t", "default"])
+            .args([
+                install_script.to_str().unwrap(),
+                "-c",
+                color,
+                "-t",
+                "default",
+            ])
             .current_dir(temp_dir.join("themes"))
             .output();
 
@@ -888,27 +1105,25 @@ fn install_tiling_scripts(paths: &InstallPaths) -> Result<()> {
         }
 
         // Try yay
-        if !installed {
-            if Command::new("yay")
+        if !installed
+            && Command::new("yay")
                 .args(["-S", "--noconfirm", script.aur_package])
                 .status()
                 .map(|s| s.success())
                 .unwrap_or(false)
-            {
-                installed = true;
-            }
+        {
+            installed = true;
         }
 
         // Try paru
-        if !installed {
-            if Command::new("paru")
+        if !installed
+            && Command::new("paru")
                 .args(["-S", "--noconfirm", script.aur_package])
                 .status()
                 .map(|s| s.success())
                 .unwrap_or(false)
-            {
-                installed = true;
-            }
+        {
+            installed = true;
         }
 
         // Fallback: clone from git and install manually
@@ -917,7 +1132,12 @@ fn install_tiling_scripts(paths: &InstallPaths) -> Result<()> {
             let _ = std::fs::remove_dir_all(&temp_dir);
 
             if Command::new("git")
-                .args(["clone", "--depth=1", script.git_url, temp_dir.to_str().unwrap()])
+                .args([
+                    "clone",
+                    "--depth=1",
+                    script.git_url,
+                    temp_dir.to_str().unwrap(),
+                ])
                 .status()
                 .map(|s| s.success())
                 .unwrap_or(false)
@@ -925,9 +1145,7 @@ fn install_tiling_scripts(paths: &InstallPaths) -> Result<()> {
                 // Check for Makefile (Krohnkite style)
                 let makefile = temp_dir.join("Makefile");
                 if makefile.exists() {
-                    let _ = Command::new("make")
-                        .current_dir(&temp_dir)
-                        .status();
+                    let _ = Command::new("make").current_dir(&temp_dir).status();
                     let _ = Command::new("make")
                         .args(["install"])
                         .current_dir(&temp_dir)
@@ -962,9 +1180,7 @@ fn install_tiling_scripts(paths: &InstallPaths) -> Result<()> {
     }
 
     // Reload KWin to pick up new scripts
-    let _ = Command::new("qdbus")
-        .args(["org.kde.KWin", "/KWin", "reconfigure"])
-        .output();
+    reload_kwin();
 
     Ok(())
 }
@@ -1034,19 +1250,29 @@ fn uninstall_component(paths: &InstallPaths, component: &Component, variant: &st
         Component::LookAndFeel => remove_if_exists(&paths.look_and_feel().join(laf))?,
         Component::ColorScheme => {
             for variant_name in ["GhostTokyoNight", "GhostTokyoStorm", "GhostTokyoMoon"] {
-                let file = paths.color_schemes().join(format!("{}.colors", variant_name));
+                let file = paths
+                    .color_schemes()
+                    .join(format!("{}.colors", variant_name));
                 let _ = std::fs::remove_file(file);
             }
         }
         Component::Konsole => {
             for variant_name in ["GhostTokyoNight", "GhostTokyoStorm", "GhostTokyoMoon"] {
-                let file = paths.konsole().join(format!("{}.colorscheme", variant_name));
+                let file = paths
+                    .konsole()
+                    .join(format!("{}.colorscheme", variant_name));
                 let _ = std::fs::remove_file(file);
             }
         }
+        Component::Ghostty => {
+            // Remove the opt-in glass fragment we may have written.
+            let _ = std::fs::remove_file(paths.config.join("ghostty/ghost-glass.conf"));
+        }
         Component::Plymouth => {
             if is_root() {
-                remove_if_exists(std::path::Path::new("/usr/share/plymouth/themes/ghost-tokyonight"))?;
+                remove_if_exists(std::path::Path::new(
+                    "/usr/share/plymouth/themes/ghost-tokyonight",
+                ))?;
             }
             remove_if_exists(&paths.local_share.join("plymouth/themes/ghost-tokyonight"))?;
         }
@@ -1083,14 +1309,23 @@ fn check_component_installed(paths: &InstallPaths, component: &Component, varian
         Component::Plasma => paths.plasma_desktoptheme().join(name).exists(),
         Component::Kvantum => paths.kvantum().join(name).exists(),
         Component::LookAndFeel => paths.look_and_feel().join(laf).exists(),
-        Component::ColorScheme => paths.color_schemes().join(format!("{}.colors", name)).exists(),
-        Component::Konsole => paths.konsole().join(format!("{}.colorscheme", name)).exists(),
+        Component::ColorScheme => paths
+            .color_schemes()
+            .join(format!("{}.colors", name))
+            .exists(),
+        Component::Konsole => paths
+            .konsole()
+            .join(format!("{}.colorscheme", name))
+            .exists(),
         Component::Sddm => {
             let sddm_dir = std::path::Path::new("/usr/share/sddm/themes");
             sddm_dir.join("ghost-tokyonight").exists()
                 || sddm_dir.join("ghost-tokyostorm").exists()
                 || sddm_dir.join("ghost-tokyomoon").exists()
-                || paths.local_share.join("sddm/themes/ghost-tokyonight").exists()
+                || paths
+                    .local_share
+                    .join("sddm/themes/ghost-tokyonight")
+                    .exists()
         }
         Component::Icons => {
             // Check for any of the supported icon themes
@@ -1112,9 +1347,7 @@ fn check_component_installed(paths: &InstallPaths, component: &Component, varian
                 .map(|o| String::from_utf8_lossy(&o.stdout).contains("JetBrains"))
                 .unwrap_or(false)
         }
-        Component::Wallpapers => {
-            paths.local_share.join("wallpapers/ghost-kde").exists()
-        }
+        Component::Wallpapers => paths.local_share.join("wallpapers/ghost-kde").exists(),
         Component::Ghostty => {
             let themes_dir = paths.config.join("ghostty/themes");
             themes_dir.join("ghost-tokyonight").exists()
@@ -1127,37 +1360,55 @@ fn check_component_installed(paths: &InstallPaths, component: &Component, varian
         }
         Component::Plymouth => {
             std::path::Path::new("/usr/share/plymouth/themes/ghost-tokyonight").exists()
-                || paths.local_share.join("plymouth/themes/ghost-tokyonight").exists()
+                || paths
+                    .local_share
+                    .join("plymouth/themes/ghost-tokyonight")
+                    .exists()
         }
         Component::Grub => {
             std::path::Path::new("/boot/grub/themes/ghost-tokyonight").exists()
-                || paths.local_share.join("grub/themes/ghost-tokyonight").exists()
+                || paths
+                    .local_share
+                    .join("grub/themes/ghost-tokyonight")
+                    .exists()
         }
         Component::Browsers => {
             // Check if any Firefox profile has our userChrome.css
             if let Some(profiles) = find_firefox_profiles() {
-                profiles.iter().any(|p| p.join("chrome/userChrome.css").exists())
+                profiles
+                    .iter()
+                    .any(|p| p.join("chrome/userChrome.css").exists())
             } else {
-                paths.local_share.join("ghost-kde/firefox/userChrome.css").exists()
+                paths
+                    .local_share
+                    .join("ghost-kde/firefox/userChrome.css")
+                    .exists()
             }
         }
         Component::Cursors => {
             let cursor_name = CursorTheme::default();
             paths.icons().join(cursor_name).exists()
-                || std::path::Path::new("/usr/share/icons").join(cursor_name).exists()
+                || std::path::Path::new("/usr/share/icons")
+                    .join(cursor_name)
+                    .exists()
         }
-        Component::Shell => {
-            paths.config.join("ghost-kde/shell/ghost-tokyonight.zsh").exists()
-        }
+        Component::Shell => paths
+            .config
+            .join("ghost-kde/shell/ghost-tokyonight.zsh")
+            .exists(),
         Component::Yakuake => {
             // Check if any of our skins are installed
             let skins_dir = paths.local_share.join("yakuake/kns_skins");
-            YakuakeSkin::AVAILABLE.iter().any(|skin| skins_dir.join(skin.name).exists())
+            YakuakeSkin::AVAILABLE
+                .iter()
+                .any(|skin| skins_dir.join(skin.name).exists())
         }
         Component::Tiling => {
             // Check if any tiling scripts are installed
             let kwin_scripts_dir = paths.local_share.join("kwin/scripts");
-            TilingScript::AVAILABLE.iter().any(|script| kwin_scripts_dir.join(script.name).exists())
+            TilingScript::AVAILABLE
+                .iter()
+                .any(|script| kwin_scripts_dir.join(script.name).exists())
         }
     }
 }
@@ -1176,7 +1427,9 @@ fn find_source_dir() -> Result<std::path::PathBuf> {
         }
     }
 
-    Err(eyre!("Could not find ghost-kde theme files. Run from the ghost-kde directory or install to /usr/share/ghost-kde"))
+    Err(eyre!(
+        "Could not find ghost-kde theme files. Run from the ghost-kde directory or install to /usr/share/ghost-kde"
+    ))
 }
 
 fn is_root() -> bool {
@@ -1215,7 +1468,7 @@ pub fn backup(output: Option<&str>) -> Result<()> {
         let src = paths.config.join(file);
         if src.exists() {
             let dst = backup_dir.join(file);
-            std::fs::create_dir_all(dst.parent().unwrap())?;
+            create_parent_dir(&dst)?;
             std::fs::copy(&src, &dst)?;
             println!("  • Backed up {}", file);
         }
@@ -1228,7 +1481,13 @@ pub fn backup(output: Option<&str>) -> Result<()> {
 
     // Create tarball
     let status = Command::new("tar")
-        .args(["-czf", &backup_name, "-C", backup_dir.to_str().unwrap(), "."])
+        .args([
+            "-czf",
+            &backup_name,
+            "-C",
+            backup_dir.to_str().unwrap(),
+            ".",
+        ])
         .status()?;
 
     let _ = std::fs::remove_dir_all(&backup_dir);
@@ -1278,7 +1537,7 @@ pub fn restore(input: &str) -> Result<()> {
         }
 
         let dst = paths.config.join(relative);
-        std::fs::create_dir_all(dst.parent().unwrap())?;
+        create_parent_dir(&dst)?;
         std::fs::copy(entry.path(), &dst)?;
         println!("  • Restored {}", relative.display());
     }
@@ -1304,57 +1563,57 @@ fn find_firefox_profiles() -> Option<Vec<std::path::PathBuf>> {
     let profiles_ini = mozilla_dir.join("profiles.ini");
     let mut profiles = Vec::new();
 
-    if profiles_ini.exists() {
-        if let Ok(content) = std::fs::read_to_string(&profiles_ini) {
-            let mut current_path: Option<String> = None;
-            let mut is_relative = true;
+    if profiles_ini.exists()
+        && let Ok(content) = std::fs::read_to_string(&profiles_ini)
+    {
+        let mut current_path: Option<String> = None;
+        let mut is_relative = true;
 
-            for line in content.lines() {
-                let line = line.trim();
-                if line.starts_with("[Profile") {
-                    // Save previous profile if we have one
-                    if let Some(path) = current_path.take() {
-                        let profile_path = if is_relative {
-                            mozilla_dir.join(&path)
-                        } else {
-                            std::path::PathBuf::from(&path)
-                        };
-                        if profile_path.exists() {
-                            profiles.push(profile_path);
-                        }
+        for line in content.lines() {
+            let line = line.trim();
+            if line.starts_with("[Profile") {
+                // Save previous profile if we have one
+                if let Some(path) = current_path.take() {
+                    let profile_path = if is_relative {
+                        mozilla_dir.join(&path)
+                    } else {
+                        std::path::PathBuf::from(&path)
+                    };
+                    if profile_path.exists() {
+                        profiles.push(profile_path);
                     }
-                    is_relative = true;
-                } else if line.starts_with("Path=") {
-                    current_path = Some(line[5..].to_string());
-                } else if line.starts_with("IsRelative=0") {
-                    is_relative = false;
                 }
+                is_relative = true;
+            } else if let Some(path) = line.strip_prefix("Path=") {
+                current_path = Some(path.to_string());
+            } else if line.starts_with("IsRelative=0") {
+                is_relative = false;
             }
+        }
 
-            // Don't forget the last profile
-            if let Some(path) = current_path {
-                let profile_path = if is_relative {
-                    mozilla_dir.join(&path)
-                } else {
-                    std::path::PathBuf::from(&path)
-                };
-                if profile_path.exists() {
-                    profiles.push(profile_path);
-                }
+        // Don't forget the last profile
+        if let Some(path) = current_path {
+            let profile_path = if is_relative {
+                mozilla_dir.join(&path)
+            } else {
+                std::path::PathBuf::from(&path)
+            };
+            if profile_path.exists() {
+                profiles.push(profile_path);
             }
         }
     }
 
     // Fallback: look for directories matching *.default* pattern
-    if profiles.is_empty() {
-        if let Ok(entries) = std::fs::read_dir(&mozilla_dir) {
-            for entry in entries.flatten() {
-                let path = entry.path();
-                if path.is_dir() {
-                    let name = path.file_name().unwrap_or_default().to_string_lossy();
-                    if name.contains("default") || name.contains(".default") {
-                        profiles.push(path);
-                    }
+    if profiles.is_empty()
+        && let Ok(entries) = std::fs::read_dir(&mozilla_dir)
+    {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                let name = path.file_name().unwrap_or_default().to_string_lossy();
+                if name.contains("default") || name.contains(".default") {
+                    profiles.push(path);
                 }
             }
         }

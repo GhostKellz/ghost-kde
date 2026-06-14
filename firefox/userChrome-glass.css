@@ -1,0 +1,264 @@
+/*
+ * Ghost KDE - Tokyo Night Firefox Theme (Glass / translucent variant)
+ * userChrome.css - Browser UI styling with translucent chrome surfaces.
+ *
+ * Installed automatically as userChrome.css when the theme is installed with
+ * the glass effect enabled (--translucent). For a translucent toolbar to show
+ * through, KWin's Blur desktop effect must be enabled.
+ *
+ * Manual installation:
+ * 1. Open Firefox and go to about:config
+ * 2. Set toolkit.legacyUserProfileCustomizations.stylesheets to true
+ * 3. Find your Firefox profile: about:support -> Profile Folder
+ * 4. Create a 'chrome' folder in your profile directory
+ * 5. Copy this file to the chrome folder as userChrome.css
+ * 6. Restart Firefox
+ *
+ * Note: only the browser chrome (toolbars, tabs, menus) becomes translucent.
+ * Web page content remains opaque, which is expected.
+ */
+
+:root {
+    /* Tokyo Night colors (translucent) */
+    --tn-bg: rgba(26, 27, 38, 0.88);
+    --tn-bg-dark: rgba(22, 22, 30, 0.85);
+    --tn-bg-highlight: rgba(41, 46, 66, 0.92);
+    --tn-bg-visual: #33467c;
+    --tn-fg: #c0caf5;
+    --tn-fg-dark: #a9b1d6;
+    --tn-fg-gutter: #3b4261;
+    --tn-blue: #7aa2f7;
+    --tn-cyan: #7dcfff;
+    --tn-magenta: #bb9af7;
+    --tn-purple: #9d7cd8;
+    --tn-orange: #ff9e64;
+    --tn-yellow: #e0af68;
+    --tn-green: #9ece6a;
+    --tn-red: #f7768e;
+    --tn-teal: #73daca;
+    --tn-border: #414868;
+
+    /* Override Firefox variables */
+    --toolbar-bgcolor: var(--tn-bg) !important;
+    --toolbar-color: var(--tn-fg) !important;
+    --toolbar-field-background-color: var(--tn-bg-dark) !important;
+    --toolbar-field-color: var(--tn-fg) !important;
+    --toolbar-field-border-color: var(--tn-border) !important;
+    --toolbar-field-focus-background-color: var(--tn-bg-highlight) !important;
+    --toolbar-field-focus-border-color: var(--tn-blue) !important;
+    --urlbar-box-bgcolor: var(--tn-bg-dark) !important;
+    --urlbar-box-focus-bgcolor: var(--tn-bg-highlight) !important;
+    --lwt-accent-color: var(--tn-bg) !important;
+    --lwt-text-color: var(--tn-fg) !important;
+    --tab-selected-bgcolor: var(--tn-bg-highlight) !important;
+    --tab-loading-fill: var(--tn-blue) !important;
+}
+
+/* Navigation bar */
+#nav-bar {
+    background: var(--tn-bg) !important;
+    border-bottom: 1px solid var(--tn-border) !important;
+}
+
+/* URL bar */
+#urlbar-background {
+    background: var(--tn-bg-dark) !important;
+    border: 1px solid var(--tn-border) !important;
+    border-radius: 6px !important;
+}
+
+#urlbar:not([focused]) #urlbar-background {
+    border-color: transparent !important;
+}
+
+#urlbar[focused] #urlbar-background {
+    border-color: var(--tn-blue) !important;
+}
+
+#urlbar-input {
+    color: var(--tn-fg) !important;
+}
+
+/* Toolbar buttons */
+.toolbarbutton-1 {
+    color: var(--tn-fg-dark) !important;
+}
+
+.toolbarbutton-1:hover {
+    background: var(--tn-bg-highlight) !important;
+    color: var(--tn-fg) !important;
+}
+
+/* Tab bar */
+#TabsToolbar {
+    background: var(--tn-bg-dark) !important;
+}
+
+.tabbrowser-tab {
+    background: transparent !important;
+    color: var(--tn-fg-dark) !important;
+}
+
+.tabbrowser-tab:hover {
+    background: var(--tn-bg-highlight) !important;
+}
+
+.tabbrowser-tab[selected] {
+    background: var(--tn-bg) !important;
+    color: var(--tn-fg) !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+    background: var(--tn-bg) !important;
+    border-bottom: 2px solid var(--tn-blue) !important;
+}
+
+.tab-icon-image {
+    filter: brightness(0.9);
+}
+
+.tabbrowser-tab[selected] .tab-icon-image {
+    filter: none;
+}
+
+/* Tab close button */
+.tab-close-button {
+    fill: var(--tn-fg-dark) !important;
+}
+
+.tab-close-button:hover {
+    fill: var(--tn-red) !important;
+    background: transparent !important;
+}
+
+/* New tab button */
+#tabs-newtab-button {
+    fill: var(--tn-fg-dark) !important;
+}
+
+#tabs-newtab-button:hover {
+    fill: var(--tn-blue) !important;
+    background: var(--tn-bg-highlight) !important;
+}
+
+/* Menu bar */
+#toolbar-menubar {
+    background: var(--tn-bg-dark) !important;
+    color: var(--tn-fg) !important;
+}
+
+/* Personal toolbar (bookmarks bar) */
+#PersonalToolbar {
+    background: var(--tn-bg) !important;
+    border-top: 1px solid var(--tn-border) !important;
+}
+
+.bookmark-item {
+    color: var(--tn-fg-dark) !important;
+}
+
+.bookmark-item:hover {
+    background: var(--tn-bg-highlight) !important;
+    color: var(--tn-fg) !important;
+}
+
+/* Sidebar */
+#sidebar-header {
+    background: var(--tn-bg) !important;
+    border-bottom: 1px solid var(--tn-border) !important;
+}
+
+#sidebar-box {
+    background: var(--tn-bg-dark) !important;
+}
+
+#sidebar {
+    background: var(--tn-bg-dark) !important;
+    color: var(--tn-fg) !important;
+}
+
+/* Findbar */
+.findbar-container {
+    background: var(--tn-bg) !important;
+    color: var(--tn-fg) !important;
+}
+
+.findbar-textbox {
+    background: var(--tn-bg-dark) !important;
+    color: var(--tn-fg) !important;
+    border: 1px solid var(--tn-border) !important;
+}
+
+/* Context menus and popups */
+menupopup,
+panel {
+    --panel-background: var(--tn-bg) !important;
+    --panel-color: var(--tn-fg) !important;
+    background: var(--tn-bg) !important;
+    color: var(--tn-fg) !important;
+    border: 1px solid var(--tn-border) !important;
+}
+
+menuitem,
+menu {
+    color: var(--tn-fg) !important;
+}
+
+menuitem:hover,
+menu:hover {
+    background: var(--tn-bg-highlight) !important;
+    color: var(--tn-fg) !important;
+}
+
+menuitem[disabled="true"] {
+    color: var(--tn-fg-gutter) !important;
+}
+
+/* Autocomplete popup */
+#PopupAutoComplete,
+#PopupAutoCompleteRichResult {
+    background: var(--tn-bg) !important;
+    border: 1px solid var(--tn-border) !important;
+}
+
+.autocomplete-richlistitem {
+    background: transparent !important;
+    color: var(--tn-fg) !important;
+}
+
+.autocomplete-richlistitem:hover,
+.autocomplete-richlistitem[selected] {
+    background: var(--tn-bg-highlight) !important;
+}
+
+/* Downloads panel */
+#downloadsPanel {
+    background: var(--tn-bg) !important;
+    color: var(--tn-fg) !important;
+}
+
+/* Scrollbars */
+scrollbar {
+    background: var(--tn-bg-dark) !important;
+}
+
+scrollbar thumb {
+    background: var(--tn-bg-highlight) !important;
+    border-radius: 4px !important;
+}
+
+scrollbar thumb:hover {
+    background: var(--tn-border) !important;
+}
+
+/* Selection color */
+::selection {
+    background: var(--tn-bg-visual) !important;
+    color: var(--tn-fg) !important;
+}
+
+/* Focus outline */
+:focus-visible {
+    outline: 2px solid var(--tn-blue) !important;
+    outline-offset: -2px !important;
+}
